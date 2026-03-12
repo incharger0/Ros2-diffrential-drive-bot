@@ -1,6 +1,8 @@
 <?xml version="1.0" ?>
 <robot name="my_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
+<xacro:arg name="controller_params_file" default="$(find my_robot_description)/config/my_robot_controllers.yaml"/>
+
 <xacro:include filename="$(find my_robot_description)/urdf/materials.xacro" />
 <xacro:include filename="$(find my_robot_description)/urdf/my_robot.ros2control.xml" />
 <xacro:include filename="$(find my_robot_description)/urdf/my_robot.gazebo" />
@@ -119,7 +121,8 @@
 
 <gazebo>
   <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
-    <parameters>/home/inanc/ros2_ws/src/my_robot_description/config/my_robot_controllers.yaml</parameters>
+    <parameters>$(arg controller_params_file)</parameters>
+    <controller_manager_name>controller_manager</controller_manager_name>
   </plugin>
 </gazebo>
 
