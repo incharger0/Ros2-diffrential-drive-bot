@@ -1,0 +1,126 @@
+<?xml version="1.0" ?>
+<robot name="my_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find my_robot_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find my_robot_description)/urdf/my_robot.ros2control.xml" />
+<xacro:include filename="$(find my_robot_description)/urdf/my_robot.gazebo" />
+
+<link name="base_footprint"/>
+
+<joint name="base_footprint_joint" type="fixed">
+  <origin xyz="0 0 0" rpy="0 0 0"/>
+  <parent link="base_footprint"/>
+  <child link="base_link"/>
+</joint>
+
+<link name="base_link">
+  <inertial>
+    <origin xyz="0.002995055203181714 -1.6320596069046645e-17 0.03610141787860917" rpy="0 0 0"/>
+    <mass value="1.181408301266314"/>
+    <inertia ixx="0.002262" iyy="0.004133" izz="0.006075" ixy="-0.0" iyz="0.0" ixz="-8.8e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find my_robot_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find my_robot_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="right_wheel_1">
+  <inertial>
+    <origin xyz="-5.9081868368592115e-18 -0.012499999999999983 -1.3877787807814457e-17" rpy="0 0 0"/>
+    <mass value="0.08947648576505432"/>
+    <inertia ixx="3.2e-05" iyy="5.5e-05" izz="3.2e-05" ixy="0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.0 0.075 -0.035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find my_robot_description)/meshes/right_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.0 0.075 -0.035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find my_robot_description)/meshes/right_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="left_wheel_1">
+  <inertial>
+    <origin xyz="-5.9081868368592115e-18 0.012499999999999983 -1.3877787807814457e-17" rpy="0 0 0"/>
+    <mass value="0.08947648576505432"/>
+    <inertia ixx="3.2e-05" iyy="5.5e-05" izz="3.2e-05" ixy="-0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.0 -0.075 -0.035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find my_robot_description)/meshes/left_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.0 -0.075 -0.035" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find my_robot_description)/meshes/left_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="lidar_1">
+  <inertial>
+    <origin xyz="-6.938893903907228e-18 -3.618764437576268e-18 0.009999999999999981" rpy="0 0 0"/>
+    <mass value="0.05419247327442393"/>
+    <inertia ixx="1e-05" iyy="1e-05" izz="1.7e-05" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.06 -0.0 -0.0725" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find my_robot_description)/meshes/lidar_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.06 -0.0 -0.0725" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find my_robot_description)/meshes/lidar_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="right_wheel_joint" type="continuous">
+  <origin xyz="0.0 -0.075 0.035" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="right_wheel_1"/>
+  <axis xyz="0.0 -1.0 0.0"/>
+</joint>
+
+<joint name="left_wheel_joint" type="continuous">
+  <origin xyz="0.0 0.075 0.035" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="left_wheel_1"/>
+  <axis xyz="0.0 1.0 0.0"/>
+</joint>
+
+<joint name="lidar_joint" type="fixed">
+  <origin xyz="0.06 0.0 0.0725" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="lidar_1"/>
+</joint>
+
+<gazebo>
+  <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+    <parameters>/home/inanc/ros2_ws/src/my_robot_description/config/my_robot_controllers.yaml</parameters>
+  </plugin>
+</gazebo>
+
+</robot>
